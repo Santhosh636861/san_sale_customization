@@ -19,15 +19,15 @@
                    
                 </style>
 
-                <div class="page" style="font-family: Calibri, sans-serif;page-break-after: always;">
+                <div class="page" style="font-family: Calibri, sans-serif;page-break-after: always; position: relative;">
                     
                     <table class="table table-borderless">
                          <tr>
                         <td colspan="2" style="text-align:center; padding:9px  0 0 0;">
                             <div style="font-size:19px;  letter-spacing:.5px;">DESIGN PACKAGE PROFORMA INVOICE 
                             </div>
-                            <!--<div style="height:2px; width:420px; margin:3px auto 0; background:#c9a24b;"/>-->
-                             <img t-att-src="image_data_uri(docs.company_id.x_studio_header_layer)" style="width:390px;height:2px;margin:3px auto 0; position:relative;left:3px;bottom:10px;"/>
+                            <!-- header separator: static line -->
+                            <div style="height:2px; width:420px; margin:3px auto 0; background:#c9a24b;"></div>
                         </td>
                     </tr>
                     </table>
@@ -48,7 +48,11 @@
                             <tr>
                                 <td style="font-size:15px;font-weight:500;color:black;background-color:#fee496; border-top:1px solid black;border-left:2px solid black;border-right:2px solid black;padding:5px 0px 2px 2px;vertical-align:middle;">Project Name:</td>
                                 <td colspan="5" style="font-size:15px;font-weight:500;color:black; border-top:1px solid black;border-left:1px solid black;border-right:2px solid black;padding:5px 0px 2px 2px;vertical-align:middle;">
-                                    <t t-esc="doc.x_studio_project.name"/>
+                                    <!-- Studio dynamic field commented by request: Project Many2one name
+                                    <t t-if="getattr(doc, 'x_studio_project', False)">
+                                        <t t-esc="doc.x_studio_project.name"/>
+                                    </t>
+                                    -->
                                 </td>
                             </tr>
                             <tr>
@@ -60,13 +64,21 @@
                             <tr>
                                 <td style="font-size:15px;font-weight:500;color:black;background-color:#fee496;  border-top:1px solid black;border-left:2px solid black;border-right:2px solid black;padding:5px 0px 2px 2px;vertical-align:middle;">Scope:</td>
                                 <td colspan="5" style="font-size:15px;font-weight:500;color:black;border-top:1px solid black;border-left:1px solid black;border-right:2px solid black;padding:5px 0px 2px 2px;vertical-align:middle;">
-                                    <t t-esc="doc.x_studio_scope"/>
+                                    <!-- Studio dynamic field commented by request: Scope text
+                                    <t t-if="hasattr(doc, 'x_studio_scope')">
+                                        <t t-esc="doc.x_studio_scope"/>
+                                    </t>
+                                    -->
                                 </td>
                             </tr>
                             <tr>
                                 <td style="font-size:15px;font-weight:500;color:black;background-color:#fee496; border-top:1px solid black;border-left:2px solid black;border-bottom:2px solid black;border-right:2px solid black;padding:5px 0px 2px 2px;vertical-align:middle;">Description:</td>
                                 <td colspan="5" style="font-size:15px;font-weight:500;color:black; border-top:1px solid black;border-left:1px solid black;border-bottom:2px solid black;border-right:2px solid black;padding:5px 0px 2px 2px;vertical-align:middle;">
-                                    <t t-esc="doc.x_studio_description"/>
+                                    <!-- Studio dynamic field commented by request: Description
+                                    <t t-if="hasattr(doc, 'x_studio_description')">
+                                        <t t-esc="doc.x_studio_description"/>
+                                    </t>
+                                    -->
                                 </td>
                             </tr>
                     
@@ -90,13 +102,19 @@
                                     <td colspan="2" style="font-weight:500;font-size:15px;color:black;border:1px solid black;border-left:2px solid black; max-width:15%;padding:5px 0px 2px 2px;vertical-align:middle;text-align:center;">
                                         <t t-esc="line.product_template_id.name"/>
                                     </td>
-                                    <td colspan="2" style="font-weight:500;font-size:15px;color:black;border:1px solid black; width:10%;padding:5px 8px;vertical-align:middle;text-align:center;">
-                                        <!--<span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>-->
-                                        <span t-esc="'{:,.2f}'.format(line.price_subtotal).rstrip('0').rstrip('.')"/>
-                                    </td>
-                                    <td colspan="2" style="font-size:15px;font-weight:500;color:black;border-right:2px solid black; width:75%;padding:5px 0px 2px 2px;vertical-align:middle;">
-                                        <t t-esc="line.name"/>
-                                    </td>
+                                        <td style="vertical-align:middle; text-align:center;">
+                                                    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;top:32px;">
+                                                        <img src="/san_sale_customization/static/src/img/Fares Al Rabbat (2).png" style="width:25%;position:relative;right:18rem;"/>
+                                                        <p style="text-align:center;border-top:1px solid black;width:30%;padding:10px;margin:0;">
+                                                            <!-- Studio dynamic field commented by request: Accepting user name on company
+                                                            <t t-if="hasattr(docs.company_id, 'x_studio_accepting_user_name') and docs.company_id.x_studio_accepting_user_name">
+                                                                <t t-esc="docs.company_id.x_studio_accepting_user_name"/>
+                                                            </t>
+                                                            -->
+                                                            <t t-esc="doc.user_id.name"/>
+                                                        </p>
+                                                    </div>
+                                        </td>
                                 </tr>
                             </t>
                     
@@ -151,7 +169,11 @@
                         <tbody>
                             <tr style="line-height:20px;">
                                 <td style="vertical-align:bottom;"><p style="padding:0;margin:0;font-size:15px;">
-                            <t t-esc="doc.x_studio_payment_clause"/>
+                                <!-- Studio dynamic field commented by request: Payment clause
+                                <t t-if="hasattr(doc, 'x_studio_payment_clause')">
+                                    <t t-esc="doc.x_studio_payment_clause"/>
+                                </t>
+                                -->
                             <!--Above is the fee to hire us for your very own custom SKAPE design. As mentioned, this payment will-->
                             <!--go towards the construction of the approved design and will be deducted from the total cost.-->
                             <!--We can begin work as soon as we receive the Advance Payment (25,000 QR).-->
@@ -170,9 +192,14 @@
                      
                                    <td style="vertical-align:middle; text-align:center;">
                                             <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;top:32px;">
-                                                <img t-att-src="image_data_uri(docs.company_id.x_studio_invoice_signature)" style="width:25%;position:relative;right:18rem;"/> 
+                                                <img src="/san_sale_customization/static/src/img/Fares Al Rabbat (2).png" style="width:25%;position:relative;right:18rem;"/>
                                                 <p style="text-align:center;border-top:1px solid black;width:30%;padding:10px;margin:0;">
-                                                    <t t-esc="doc.company_id.x_studio_accepting_user_name"/>
+                                                    <!-- Studio dynamic field commented by request: Accepting user name on company
+                                                    <t t-if="hasattr(docs.company_id, 'x_studio_accepting_user_name') and docs.company_id.x_studio_accepting_user_name">
+                                                        <t t-esc="docs.company_id.x_studio_accepting_user_name"/>
+                                                    </t>
+                                                    -->
+                                                    <t t-esc="doc.user_id.name"/>
                                                 </p>
                                                 
                                                  <p style="font-family: Georgia, serif; font-style: italic;text-align:center;width:30%;padding:10px;margin:0;padding-top:0;font-size:12px;position:relative;bottom:10px;">
@@ -190,10 +217,11 @@
                         </tbody>
                     </table>
 
-
-                   
+                    <!-- Page 1 stamp at bottom-right -->
+                    <img src="/san_sale_customization/static/src/img/stamp.png" style="position:absolute; right:20px; bottom:20px; width:140px; opacity:0.9;"/>
                 </div>
-                <div class="page" style="font-family: Calibri, sans-serif;">
+                <div class="page" style="font-family: Calibri, sans-serif; position: relative;">
+                
 
                     <!-- Terms &amp; Conditions -->
                     <table class="table table-borderless">
@@ -210,96 +238,77 @@
                     <tr>
                         <!-- LEFT column -->
                         <td style="width:50%; vertical-align:top;padding-top:20px; padding-right:2mm;">
-                            <ol style="margin:0;padding:0;">
-                                <!--<li style="break-inside:avoid; page-break-inside:avoid;">-->
+                            <!-- <ol style="margin:0;padding:0;"> -->
+                                <li style="break-inside:avoid; page-break-inside:avoid;">
                                     <div style="color:#ac7a38; font-weight:700;">1. Project Scope</div>
-                                    <div style="margin-bottom:10px;" t-field="doc.x_studio_project_scope" />
-                                        <!--The Service Provider (“SKAPE”) will provide a conceptual-->
-                                        <!--landscape architecture design, outlining the entire proposal in 3D. This-->
-                                        <!--proposal will consist of a 3D-->
-                                        <!--video, and-->
-                                        <!--images, showing the space during the night-time and the-->
-                                        <!--daytime. The proposal will successfully portray nuances in-->
-                                        <!--the design such as, but not limited to: layout, spatial-->
-                                        <!--balance, suggested materials, planting selection, and-->
-                                        <!--lighting. Included will also be a broken down quotation-->
-                                        <!--showing the cost of execution. The specific details of the-->
-                                        <!--scope of work shall be outlined in the proposal, and any-->
-                                        <!--additional services outside of the agreed-upon scope may-->
-                                        <!--require additional fees.-->
-                                    <!--</div>-->
-                                <!--</li>-->
+                                        <!-- Studio dynamic field commented by request: Project scope (HTML)
+                                        <t t-if="hasattr(doc, 'x_studio_project_scope')">
+                                            <div style="margin-bottom:10px;" t-field="doc.x_studio_project_scope" />
+                                        </t>
+                                        -->
+                                        The Service Provider (“SKAPE”) will provide a conceptual
+                                        landscape architecture design, outlining the entire proposal in 3D. This
+                                        proposal will consist of a 3D
+                                        video, and
+                                        images, showing the space during the night-time and the
+                                        daytime. The proposal will successfully portray nuances in
+                                        the design such as, but not limited to: layout, spatial
+                                        balance, suggested materials, planting selection, and
+                                        lighting. Included will also be a broken down quotation
+                                        showing the cost of execution. The specific details of the
+                                        scope of work shall be outlined in the proposal, and any
+                                        additional services outside of the agreed-upon scope may
+                                        require additional fees.
+                                    
+                                </li>
 
-                                 <div style="color:#ac7a38; font-weight:700;">2. Payment Terms</div>
-                                   <div style="margin-bottom:10px;">
-                                        <strong>2.1. Advanced Payment:</strong>
-                                        The Client agrees to pay ~<t t-esc="doc.x_studio_advance_percentage"/>% of
-                                        the total project fee as an advance before SKAPE begins the
-                                        design work (<t t-esc="'{:,.2f}'.format(doc.x_studio_advance_amount)"/> QR). The payment must be made upon
-                                        the acknowledgment of this Agreement.
-                                        <br/>
-                                        <strong>2.2. Remaining Payment:</strong>
-                                        The remaining ~<t t-esc="doc.x_studio_remaining_percentage"/>% (<t t-esc="'{:,.2f}'.format(doc.x_studio_remaining_amount)"/> QR)
-                                        of the total project fee is due once the 3D design has been
-                                        confirmed - and is required to begin the creation of the
-                                        Technical Shop Drawings.
-                                        <br/>
-                                        <strong>2.3. Payment Methods:</strong>
-                                        Payments may be made via bank
-                                        transfer or cheque. Bank Details have been provided in the design
-                                        package invoice.
-                                        <br/>
-                                        <strong>2.4. Late Payments:</strong>
-                                        If the Client fails to make the required
-                                        payments on time, SKAPE reserves the right to suspend
-                                        work on the project until the outstanding payment is
-                                        received. Any delay in payment may result in delays to the
-                                        project timeline
+                                                                 <div style="color:#ac7a38; font-weight:700;">2. Payment Terms</div>
+                                                                     <div style="margin-bottom:10px;">
+                                                                                <strong>2.1. Advanced Payment:</strong> The Client agrees to pay ~75% of the total project fee as an advance before SKAPE begins the design work. The payment must be made upon the acknowledgment of this Agreement.
+                                                                                <br/>
+                                                                                <strong>2.2. Remaining Payment:</strong> The remaining ~25% of the total project fee is due once the 3D design has been confirmed and is required to begin the creation of the Technical Shop Drawings.
+                                                                                <br/>
+                                                                                <strong>2.3. Payment Methods:</strong> Payments may be made via bank transfer or cheque. Bank Details have been provided in the design package invoice.
+                                                                                <br/>
+                                                                                <strong>2.4. Late Payments:</strong> If the Client fails to make the required payments on time, SKAPE reserves the right to suspend work on the project until the outstanding payment is received. Any delay in payment may result in delays to the project timeline.
+                                                                        </div>
+                             
+                                <li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">
+                                  <div style="color:#ac7a38; font-weight:700;">3. Design Revisions</div>
+                                  <!-- Studio dynamic field commented by request: Revisions (HTML)
+                                  <t t-if="hasattr(doc, 'x_studio_revisions')">
+                                      <div style="margin-bottom:10px;" t-field="doc.x_studio_revisions" />
+                                  </t>
+                                  -->
+                                    <div style="margin-bottom:15px;">
+                                       <strong>3.1. First Revision (Revision 00):</strong> The first design revision,
+                                       referred to as "Revision 00," will be released to the Client
+                                       once ready (after already making the advanced payment).
+                                       There are 2 revisions included in the package, totalling 3
+                                       proposals (”Revision 00”, “Revision 01”, and “Revision 02”).
+                                       <br/>
+                                       <strong>3.2. Scope of Revisions:</strong> The Service Provider will provide
+                                       the Client with design revisions based on feedback and
+                                       direction. Additional revisions beyond the scope of the
+                                       initial agreement may be subject to additional fees
                                     </div>
-                             
-                                <!--<li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">-->
-                                 <div style="color:#ac7a38; font-weight:700;">3. Design Revisions</div>
-                                  <div style="margin-bottom:10px;" t-field="doc.x_studio_revisions" />
-                                    <!--<div style="margin-bottom:15px;">-->
-                                    <!--    <strong>3.1. First Revision (Revision 00):</strong> The first design revision,-->
-                                    <!--    referred to as "Revision 00," will be released to the Client-->
-                                    <!--    once ready (after already making the advanced payment).-->
-                                    <!--    There are 2 revisions included in the package, totalling 3-->
-                                    <!--    proposals (”Revision 00”, “Revision 01”, and “Revision 02”).-->
-                                    <!--    <br/>-->
-                                    <!--    <strong>3.2. Scope of Revisions:</strong> The Service Provider will provide-->
-                                    <!--    the Client with design revisions based on feedback and-->
-                                    <!--    direction. Additional revisions beyond the scope of the-->
-                                    <!--    initial agreement may be subject to additional fees-->
-                                    <!--</div>-->
-                                <!--</li>-->
-                                 <div style="color:#ac7a38; font-weight:700;">4. Timeline and Delays</div>
-                                  <div style="margin-bottom:10px;" t-field="doc.x_studio_timeline_and_delays" />
-                                    <!--<div style="margin-bottom:15px;">-->
-                                    <!--    SKAPE will provide an estimated project timeline in the-->
-                                    <!--    proposal. The first revision, “Revision 00”, takes 3 working-->
-                                    <!--    weeks from the date of advance payment receival. All-->
-                                    <!--    following revisions will only take 1 week each. The Parties-->
-                                    <!--    agree that any delays caused by the Client’s failure to meet-->
-                                    <!--    payment terms, provide required information, or give-->
-                                    <!--    feedback in a timely manner may result in delays to the-->
-                                    <!--    overall project timeline.-->
-                                    <!--</div>-->
-                                
-                             
-                                <!--</li>-->
-                              
-                                <!--<li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">-->
-                                
-                                <!--</li>-->
-                               
-                                <!--<li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">-->
+                                </li>
                                   
-                                <!--</li>-->
+                                
+                             
+                                
+<!--                               
+                                <li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">
+                                
+                                </li>
+                               
+                                <li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">
+                                  
+                                </li> -->
                             
                         
 
-                            </ol>
+                            <!-- </ol> -->
                         </td>
 
                         <!-- RIGHT column -->
@@ -313,73 +322,89 @@
                                    
                                 <!--</li>-->
 
+                                    <div style="color:#ac7a38; font-weight:700;">4. Timeline and Delays</div>
+                                  <!-- Studio dynamic field commented by request: Timeline and delays (HTML)
+                                  <t t-if="hasattr(doc, 'x_studio_timeline_and_delays')">
+                                      <div style="margin-bottom:10px;" t-field="doc.x_studio_timeline_and_delays" />
+                                  </t>
+                                  -->
+                                    <div style="margin-bottom:15px;">
+                                       SKAPE will provide an estimated project timeline in the
+                                       proposal. The first revision, “Revision 00”, takes 3 working
+                                       weeks from the date of advance payment receival. All
+                                       following revisions will only take 1 week each. The Parties
+                                       agree that any delays caused by the Client’s failure to meet
+                                       payment terms, provide required information, or give
+                                       feedback in a timely manner may result in delays to the
+                                       overall project timeline.
+                                    </div>
+                                
+
                                    <!--<li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">-->
                                     <div style="color:#ac7a38; font-weight:700;">5. Ownership of Work</div>
-                                     <div style="margin-bottom:10px;" t-field="doc.x_studio_ownership_details" />
-                                    <!--<div style="margin-bottom:15px;">-->
-                                    <!--    All designs, plans, media, and other deliverables created by-->
-                                    <!--    SKAPE remain the intellectual property of SKAPE until full-->
-                                    <!--    payment for the project has been received. Upon receipt of-->
-                                    <!--    full payment, the Client will have full ownership of the final-->
-                                    <!--    approved design. Even then, SKAPE still reserves the right-->
-                                    <!--    to post any of its design media <strong>anonymously.</strong>-->
-                                    <!--</div>-->
+                                     <!-- Studio dynamic field commented by request: Ownership details (HTML)
+                                     <t t-if="hasattr(doc, 'x_studio_ownership_details')">
+                                         <div style="margin-bottom:10px;" t-field="doc.x_studio_ownership_details" />
+                                     </t>
+                                     -->
+                                    <div style="margin-bottom:15px;">
+                                        All designs, plans, media, and other deliverables created by SKAPE remain the intellectual property of SKAPE until full payment for the project has been received. Upon receipt of full payment, the Client will have full ownership of the final approved design. Even then, SKAPE still reserves the right to post any of its design media <strong>anonymously.</strong>
+                                    </div>
                                 
                                 <!--<li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">-->
                                     <div style="color:#ac7a38; font-weight:700;">6. Liability</div>
-                                     <div style="margin-bottom:10px;" t-field="doc.x_studio_liability_details" />
-                                    <!--<div style="margin-bottom:15px;">-->
-                                    <!--    SKAPE will make reasonable efforts to complete the design-->
-                                    <!--    according to the agreed-upon scope, but is not liable for-->
-                                    <!--    delays or failure to perform due to factors outside of their-->
-                                    <!--    control, including but not limited to force majeure events,-->
-                                    <!--    delays in obtaining necessary permits, or actions of-->
-                                    <!--    third-party contractors.-->
-                                    <!--</div>-->
+                                     <!-- Studio dynamic field commented by request: Liability details (HTML)
+                                     <t t-if="hasattr(doc, 'x_studio_liability_details')">
+                                         <div style="margin-bottom:10px;" t-field="doc.x_studio_liability_details" />
+                                     </t>
+                                     -->
+                                    <div style="margin-bottom:15px;">
+                                        SKAPE will make reasonable efforts to complete the design according to the agreed-upon scope, but is not liable for delays or failure to perform due to factors outside of their control, including but not limited to force majeure events, delays in obtaining necessary permits, or actions of third-party contractors.
+                                    </div>
                                 <!--</li>-->
 
                                     <div style="color:#b07f3f; font-weight:700;">7. Termination</div>
-                                     <div style="margin-bottom:10px;" t-field="doc.x_studio_termination_details" />
-                                    <!--<div style="margin-bottom:15px;">-->
-                                    <!--    Either Party may terminate this Agreement with written-->
-                                    <!--    notice if the other Party materially breaches any of the-->
-                                    <!--    terms outlined herein. Upon termination, the Client agrees-->
-                                    <!--    to pay for all services rendered up until the date of termination. No refund-->
-                                    <!--    will be issued for any work-->
-                                    <!--    completed or-->
-                                    <!--    payments made prior to termination.-->
-                                    <!--</div>-->
+                                     <!-- Studio dynamic field commented by request: Termination details (HTML)
+                                     <t t-if="hasattr(doc, 'x_studio_termination_details')">
+                                         <div style="margin-bottom:10px;" t-field="doc.x_studio_termination_details" />
+                                     </t>
+                                     -->
+                                    <div style="margin-bottom:15px;">
+                                        Either Party may terminate this Agreement with written notice if the other Party materially breaches any of the terms outlined herein. Upon termination, the Client agrees to pay for all services rendered up until the date of termination. No refund will be issued for any work completed or payments made prior to termination.
+                                    </div>
                               
                                 <!--<li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">-->
                                     <div style="color:#ac7a38; font-weight:700;">8. Acceptance</div>
-                                     <div style="margin-bottom:10px;" t-field="doc.x_studio_acceptance_details" />
-                                    <!--<div style="margin-bottom:15px;">-->
-                                    <!--    By receiving the ~<t t-esc="doc.x_studio_advance_percentage"/>% advance payment, both parties-->
-                                    <!--    acknowledge that they have read, understood, and agreed-->
-                                    <!--    to these Terms and Conditions-->
-                                    <!--</div>-->
+                                     <!-- Studio dynamic field commented by request: Acceptance details (HTML)
+                                     <t t-if="hasattr(doc, 'x_studio_acceptance_details')">
+                                         <div style="margin-bottom:10px;" t-field="doc.x_studio_acceptance_details" />
+                                     </t>
+                                     -->
+                                    <div style="margin-bottom:15px;">
+                                        By receiving the ~75% advance payment, both parties acknowledge that they have read, understood, and agreed to these Terms and Conditions.
+                                    </div>
                                 <!--</li>-->
 
-                                  <div style="color:#ac7a38; font-weight:700;">9. Confidentiality</div>
-                                   <div style="margin-bottom:10px;" t-field="doc.x_studio_confidential_details" />
-                                    <!--<div style="margin-bottom:15px;">-->
-                                    <!--    Both Parties agree to maintain the confidentiality of any-->
-                                    <!--    sensitive or proprietary information disclosed during the-->
-                                    <!--    course of the project. SKAPE will not disclose the Client’s-->
-                                    <!--    project details (such as project location or client name) to-->
-                                    <!--    third parties without prior consent, except as necessary for-->
-                                    <!--    the completion of the Services.-->
-                                    <!--</div>-->
+                                                                    <div style="color:#ac7a38; font-weight:700;">9. Confidentiality</div>
+                                   <!-- Studio dynamic field commented by request: Confidential details (HTML)
+                                   <t t-if="hasattr(doc, 'x_studio_confidential_details')">
+                                       <div style="margin-bottom:10px;" t-field="doc.x_studio_confidential_details" />
+                                   </t>
+                                   -->
+                                                                        <div style="margin-bottom:15px;">
+                                                                                Both Parties agree to maintain the confidentiality of any sensitive or proprietary information disclosed during the course of the project. SKAPE will not disclose the Client’s project details (such as project location or client name) to third parties without prior consent, except as necessary for the completion of the Services.
+                                                                        </div>
                                
                                 <!--<li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">-->
                                     <div style="color:#ac7a38; font-weight:700;">10. Governing Law</div>
-                                     <div style="margin-bottom:10px;" t-field="doc.x_studio_law_details" />
-                                    <!--<div style="margin-bottom:15px;">-->
-                                    <!--    This Agreement shall be governed by and construed in-->
-                                    <!--    accordance with the laws of Qatar. Any disputes arising-->
-                                    <!--    from this Agreement will be resolved in the appropriate-->
-                                    <!--    courts.-->
-                                    <!--</div>-->
+                                     <!-- Studio dynamic field commented by request: Law details (HTML)
+                                     <t t-if="hasattr(doc, 'x_studio_law_details')">
+                                         <div style="margin-bottom:10px;" t-field="doc.x_studio_law_details" />
+                                     </t>
+                                     -->
+                                    <div style="margin-bottom:15px;">
+                                        This Agreement shall be governed by and construed in accordance with the laws of Qatar. Any disputes arising from this Agreement will be resolved in the appropriate courts.
+                                    </div>
                                     <!--<div>-->
                                     <!--    <img t-att-src="image_data_uri(docs.company_id.x_studio_sale_stamp)" style="position:relative;width:30%;"/>-->
                                     <!--</div>-->
@@ -390,6 +415,8 @@
                    
                     
                 </table>
+                <!-- Page 2 (Terms) stamp at bottom-left -->
+                <img src="/san_sale_customization/static/src/img/stamp.png" style="position:absolute; left:20px; bottom:20px; width:140px; opacity:0.9;"/>
             </div>
      
             </t>

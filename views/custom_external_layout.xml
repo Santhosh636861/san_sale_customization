@@ -7,16 +7,16 @@
 
       
         <div class="header" style="width:100%;">
-            <span t-if="docs.company_id.x_studio_skape_header" style="width:45%;display: inline-block; ">
-                <img t-att-src="image_data_uri(docs.company_id.x_studio_skape_header)" style="width:47%;position:relative;right:12px;top:10px;"/>
+            <span style="width:45%;display: inline-block; ">
+                <img src="/san_sale_customization/static/src/img/header crop (1).png" style="width:47%;position:relative;right:12px;top:10px;"/>
             </span>
             
             <span style="width:40%;display: inline-block;">
                 <p style="margin:0;padding:0; width: 100%;font-size:10px;position:relative;left:120px;text-align: right;bottom:10px;"><span>DATE: <t t-esc="datetime.datetime.now().strftime('%d/%m/%Y')"/></span></p>
-                <t t-if="doc.x_studio_document_number"><p style="margin:0;padding:0; width: 100%; font-size:10px;position:relative;left:120px;bottom:10px;text-align:right;"><span>Document Number:<t t-esc="doc.x_studio_document_number"/></span></p></t>
+                <!-- Studio dynamic field commented by request: Document Number
+                <t t-if="hasattr(doc, 'x_studio_document_number') and doc.x_studio_document_number"><p style="margin:0;padding:0; width: 100%; font-size:10px;position:relative;left:120px;bottom:10px;text-align:right;"><span>Document Number:<t t-esc="doc.x_studio_document_number"/></span></p></t>
+                -->
             </span>
-            
-             <img t-att-src="image_data_uri(docs.company_id.x_studio_sale_stamp)" style="width:35%;position:relative;left:603px;top:943px"/>
             
         </div>
 
@@ -27,10 +27,9 @@
         </div>
 
       
-        <div class="footer" t-if="docs.company_id.x_studio_skape_footer" style="margin:0;padding:0;width:100%;text-align:center;">
+    <div class="footer" style="margin:0;padding:0;width:100%;text-align:center;">
           
-
-            <img t-att-src="image_data_uri(docs.company_id.x_studio_skape_footer)" style="width:109%;margin:0;padding:0;display:block;position:relative;bottom:6px;right:38px;"/>
+        <img src="/san_sale_customization/static/src/img/Footer crop.png" style="width:109%;margin:0;padding:0;display:block;position:relative;bottom:6px;right:38px;"/>
         </div>
 
     </template>

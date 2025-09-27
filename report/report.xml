@@ -1,0 +1,15 @@
+<odoo>
+
+   <record id="action_report_saleorder_custom" model="ir.actions.report">
+    <field name="name">Design Package Pre-Form</field>
+    <field name="model">sale.order</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">san_sale_customization.custom_design_report_saleorder</field>
+    <field name="report_file">san_sale_customization.custom_design_report_saleorder</field>
+    <field name="print_report_name"><![CDATA['Quotation - %s' % (object.name)]]></field>
+    <field name="binding_model_id" ref="sale.model_sale_order"/>
+    <field name="binding_type">report</field>
+</record>
+
+</odoo>
+

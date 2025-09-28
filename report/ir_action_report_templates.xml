@@ -220,24 +220,24 @@
                     <!-- Page 1 stamp at bottom-right -->
                     <img src="/san_sale_customization/static/src/img/stamp.png" style="position:absolute; right:20px; bottom:20px; width:140px; opacity:0.9;"/>
                 </div>
-                <div class="page" style="font-family: Calibri, sans-serif; position: relative;">
+                <div class="page" style="font-family: Calibri, sans-serif; position: relative; font-size:14px; line-height:1.25;">
                 
 
                     <!-- Terms &amp; Conditions -->
                     <table class="table table-borderless">
                     <!-- Title -->
                     <tr>
-                        <td colspan="2" style="text-align:center; padding:3px 0;">
-                            <div style="font-size:18px;  letter-spacing:.5px;">TERMS &amp; CONDITIONS
+                        <td colspan="2" style="text-align:center; padding:0;">
+                            <div style="font-size:16px; letter-spacing:.25px; margin-bottom:2px;">TERMS &amp; CONDITIONS
                             </div>
-                            <div style="height:2px; width:200px; margin:1px auto 0; background:#c9a24b;"/>
+                            <div style="height:2px; width:180px; margin:0 auto; background:#c9a24b;"/>
                         </td>
                     </tr>
  
                     <!-- Two columns -->
                     <tr>
                         <!-- LEFT column -->
-                        <td style="width:50%; vertical-align:top;padding-top:20px; padding-right:2mm;">
+                        <td style="width:50%; vertical-align:top; padding-top:0; padding-right:1mm;">
                             <!-- <ol style="margin:0;padding:0;"> -->
                                 <li style="break-inside:avoid; page-break-inside:avoid;">
                                     <div style="color:#ac7a38; font-weight:700;">1. Project Scope</div>
@@ -312,7 +312,7 @@
                         </td>
 
                         <!-- RIGHT column -->
-                        <td style="width:50%; padding-top:20px; vertical-align:top; ">
+                        <td style="width:50%; padding-top:0; vertical-align:top; padding-left:1mm;">
                             <ol start="4" style="margin:0; padding-left:8px;">
                                 <!--<li style="break-inside:avoid; page-break-inside:avoid; margin-top:10px;">-->
                                    
